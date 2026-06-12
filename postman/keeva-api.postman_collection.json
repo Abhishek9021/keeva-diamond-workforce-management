@@ -1,0 +1,220 @@
+{
+	"info": {
+		"_postman_id": "keeva-diamond-ops",
+		"name": "Keeva Diamond Operations API",
+		"description": "Complete API collection for Keeva Diamond Operations & Workforce Management System",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:5000/api"
+		},
+		{
+			"key": "token",
+			"value": ""
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{token}}"
+			}
+		]
+	},
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();",
+									"if (jsonData.success && jsonData.data.token) {",
+									"    pm.collectionVariables.set('token', jsonData.data.token);",
+									"}"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"username\": \"admin\",\n  \"password\": \"admin123\"\n}"
+						},
+						"url": "{{baseUrl}}/auth/login"
+					}
+				}
+			]
+		},
+		{
+			"name": "Employees",
+			"item": [
+				{
+					"name": "Create Employee",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"employeeId\": \"EMP001\",\n  \"name\": \"Rajesh Kumar\",\n  \"department\": \"Cutting\",\n  \"joiningDate\": \"2024-01-15\"\n}"
+						},
+						"url": "{{baseUrl}}/employees"
+					}
+				},
+				{
+					"name": "Get All Employees",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/employees?page=1&limit=10",
+							"host": ["{{baseUrl}}"],
+							"path": ["employees"],
+							"query": [
+								{"key": "page", "value": "1"},
+								{"key": "limit", "value": "10"},
+								{"key": "search", "value": "", "disabled": true}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Employee by ID",
+					"request": {
+						"method": "GET",
+						"url": "{{baseUrl}}/employees/{{employeeObjectId}}"
+					}
+				},
+				{
+					"name": "Get All Employees List",
+					"request": {
+						"method": "GET",
+						"url": "{{baseUrl}}/employees/list"
+					}
+				}
+			]
+		},
+		{
+			"name": "Diamonds",
+			"item": [
+				{
+					"name": "Create Diamond",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"diamondCode\": \"DIA001\",\n  \"caratWeight\": 2.5\n}"
+						},
+						"url": "{{baseUrl}}/diamonds"
+					}
+				},
+				{
+					"name": "Get All Diamonds",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/diamonds?page=1&limit=10",
+							"host": ["{{baseUrl}}"],
+							"path": ["diamonds"],
+							"query": [
+								{"key": "page", "value": "1"},
+								{"key": "limit", "value": "10"},
+								{"key": "search", "value": "", "disabled": true},
+								{"key": "status", "value": "", "disabled": true}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Diamond by ID",
+					"request": {
+						"method": "GET",
+						"url": "{{baseUrl}}/diamonds/{{diamondObjectId}}"
+					}
+				}
+			]
+		},
+		{
+			"name": "Work Entries",
+			"item": [
+				{
+					"name": "Create Work Entry",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"employeeId\": \"{{employeeObjectId}}\",\n  \"diamondId\": \"{{diamondObjectId}}\",\n  \"workType\": \"Cutting\",\n  \"quantity\": 100,\n  \"ratePerPiece\": 5,\n  \"date\": \"2024-03-15\"\n}"
+						},
+						"url": "{{baseUrl}}/work-entries"
+					}
+				},
+				{
+					"name": "Get All Work Entries",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{baseUrl}}/work-entries?page=1&limit=10",
+							"host": ["{{baseUrl}}"],
+							"path": ["work-entries"],
+							"query": [
+								{"key": "page", "value": "1"},
+								{"key": "limit", "value": "10"},
+								{"key": "employeeId", "value": "", "disabled": true},
+								{"key": "workType", "value": "", "disabled": true},
+								{"key": "date", "value": "", "disabled": true}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Salary",
+			"item": [
+				{
+					"name": "Get All Employee Salaries",
+					"request": {
+						"method": "GET",
+						"url": "{{baseUrl}}/salary"
+					}
+				},
+				{
+					"name": "Get Employee Salary",
+					"request": {
+						"method": "GET",
+						"url": "{{baseUrl}}/salary/EMP001"
+					}
+				}
+			]
+		},
+		{
+			"name": "Dashboard",
+			"item": [
+				{
+					"name": "Get Dashboard Stats",
+					"request": {
+						"method": "GET",
+						"url": "{{baseUrl}}/dashboard"
+					}
+				},
+				{
+					"name": "Get Chart Data",
+					"request": {
+						"method": "GET",
+						"url": "{{baseUrl}}/dashboard/charts"
+					}
+				}
+			]
+		}
+	]
+}
